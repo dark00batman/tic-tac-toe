@@ -1,5 +1,5 @@
 # Name: Kareem Mohamed
-# ID: _
+# ID: 
 # GitHub link: https://github.com/dark00batman/tic-tac-toe
 
 # Builds an empty 3x3 board as a nested list
@@ -125,8 +125,8 @@ def play_round(mode):
 # Asks for the game mode until the answer is 1 or 2
 def get_mode():
     while True:
-        print("Select game mode:\n1. Player vs Player\n2. Player vs CPU\nEnter 1 or 2: ")
-        choice = input()
+        print("Select game mode:\n1. Player vs Player\n2. Player vs CPU")
+        choice = input("Enter 1 or 2: ")
         if choice == "1" or choice == "2":
             return choice
         else:

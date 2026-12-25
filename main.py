@@ -1,6 +1,6 @@
 # Name: Kareem Mohamed
-# ID: 120250649
-
+# ID: _
+# GitHub link: https://github.com/dark00batman/tic-tac-toe
 
 # Builds an empty 3x3 board as a nested list
 def create_board():
@@ -101,7 +101,8 @@ def cpu_move(board):
 def play_round(mode):
     board = create_board()
     mark = "X"
-    while True:
+    game_on = True  #flag
+    while game_on:
         display_board(board)
         if mode == "2" and mark == "O":
             row, column = cpu_move(board)
@@ -109,17 +110,17 @@ def play_round(mode):
             row, column = get_move(board)
         board[row][column] = mark
         if check_winner(board, mark):
-            display_board(board)
-            return mark
-        if is_board_full(board):
-            display_board(board)
-            return "draw"
-        # Switch turns
-        if mark == "X":
+            result = mark
+            game_on = False
+        elif is_board_full(board):
+            result = "draw"
+            game_on = False
+        elif mark == "X":
             mark = "O"
         else:
             mark = "X"
-
+    display_board(board)
+    return result
 
 # Asks for the game mode until the answer is 1 or 2
 def get_mode():
